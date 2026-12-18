@@ -2,10 +2,12 @@ pandoc: 3.8.3
 pkgdown: 2.2.0
 pkgdown_sha: ~
 articles:
+  firearm-analysis: firearm-analysis.html
   instructions: instructions.html
   proposal: proposal.html
   stubs: stubs.html
-last_built: 2026-11-20T19:21Z
+  waterborne-analysis: waterborne-analysis.html
+last_built: 2026-12-18T02:40Z
 urls:
-  reference: https://github.com/Betttttti/finalproject/reference
-  article: https://github.com/Betttttti/finalproject/articles
+  reference: https://betttttti.github.io/finalproject/reference
+  article: https://betttttti.github.io/finalproject/articles

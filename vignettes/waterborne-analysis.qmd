@@ -1,0 +1,133 @@
+---
+title: "waterborne-analysis"
+format: html
+---
+
+**Research Question** 
+
+Among recreational-water outbreaks reported to the CDC, did outbreaks linked exclusively to treated water have different numbers of reported illnesses than outbreaks linked exclusively to untreated water? 
+
+**EDA**
+
+```{r}
+library(dplyr)
+```
+
+```{r}
+data("waterborne", package = "finalproject")
+# head(waterborne)
+# typeof(waterborne)
+```
+
+```{r}
+exposure_labels <- c(
+  "Recreational water -- treated",
+  "Recreational water -- untreated"
+)
+
+eligible <- Filter(function(list) {
+  identical(list[["primary_mode"]], "Water") &&
+    list[["water_exposure"]] %in% exposure_labels
+}, waterborne)
+
+outbreaks <- data.frame(
+  report_id = vapply(eligible, function(x) x[[":id"]], character(1)),
+  exposure = vapply(eligible, function(x) x[["water_exposure"]], character(1)),
+  illnesses = vapply(eligible, function(x) as.numeric(x[["illnesses"]]), numeric(1)))
+
+# outbreaks
+# table(outbreaks$exposure)
+# sum(duplicated(outbreaks$report_id))
+```
+
+```{r}
+outbreaks |>
+  filter(!is.na(illnesses)) |>
+  group_by(exposure) |>
+  summarise(
+    reports = n(),
+    mean = mean(illnesses),
+    median = median(illnesses)) |>
+  knitr::kable(caption = "Reported illnesses per outbreak")
+```
+
+```{r}
+boxplot(
+  illnesses ~ exposure,
+  data = outbreaks,
+  las = 1,
+  mar = c(5, 17, 2, 1),
+  xlab = "Reported illnesses per outbreak"
+)
+```
+
+Reported illness counts were strongly right-skewed in both groups. Most outbreaks had relatively few reported illnesses, while a small number were much larger. The largest outbreaks appeared in the treated recreational-water group, exceeding 5,000 illnesses. These extreme values compress both boxes near the bottom of the plot, so the summary table gives a clearer comparison of the means and medians. As shown in the summary table, the treated-water group had a slightly higher mean number of reported illnesses per outbreak (44.5 versus 40.9) and a lower median (8 versus 10).
+
+**Fit the linear regression model**
+
+```{r}
+outbreaks$month <- vapply(eligible, function(x) as.integer(x[["month"]]), integer(1))
+outbreaks$year <- vapply(eligible, function(x) as.integer(x[["year"]]), integer(1))
+outbreaks$state <- vapply(eligible, function(x) x[["state"]], character(1))
+
+season_by_month <- c(
+  "Winter", "Winter", "Spring", "Spring", "Spring", "Summer",
+  "Summer", "Summer", "Fall", "Fall", "Fall", "Winter"
+)
+outbreaks$season <- factor(season_by_month[outbreaks$month])
+outbreaks$decade <- factor(10 * (outbreaks$year %/% 10))
+
+region_by_state <- setNames(as.character(state.region), state.name)
+region_by_state["District of Columbia"] <- "South"
+outbreaks$region <- factor(region_by_state[outbreaks$state])
+```
+
+```{r}
+# Set untreated recreational water as the reference group.
+outbreaks$exposure <- relevel(
+  factor(outbreaks$exposure),
+  ref = "Recreational water -- untreated"
+)
+
+
+water_lm <- lm(
+  illnesses ~ exposure + season + decade + region,
+  data = outbreaks,
+  na.action = na.omit
+)
+
+summary(water_lm)
+
+ref <- "exposureRecreational water -- treated"
+estimate <- unname(coef(water_lm)[ref])
+interval <- confint(water_lm, parm = ref, level = 0.95)
+
+# Display the result.
+result <- data.frame(
+  comparison = "Treated vs. untreated",
+  reports_used = nobs(water_lm),
+  reports_omitted = nrow(outbreaks) - nobs(water_lm),
+  adjusted_difference = estimate,
+  lower_95 = interval[1, 1],
+  upper_95 = interval[1, 2]
+)
+
+knitr::kable(
+  result,
+  digits = 2,
+  caption = "Adjusted difference in mean reported illnesses per outbreak"
+)
+```
+
+```{r}
+plot(water_lm, which = 1)  # Residuals vs. fitted values
+```
+
+**Conclusion**
+
+Among the 1,439 reported recreational-water outbreaks, treated-water outbreaks had an estimated 26.63 more reported illnesses per outbreak on average after adjustment for season, decade, and Census region. The 95% confidence interval ranged from −6.71 to 59.96 illnesses per outbreak, so the data are compatible with both a small decrease and a substantial increase in mean outbreak size. The confidence interval includes zero, indicating that the association was not statistically significant at the 5% level.
+
+The residuals-versus-fitted plot shows that the model substantially underestimated the size of a few large outbreaks and produced negative fitted counts for some reports. The uneven spread of the residuals also raises concern about the constant-variance assumption used for the linear regression. 
+
+
+

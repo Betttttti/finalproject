@@ -11,12 +11,13 @@ Source:
 [`DESCRIPTION`](https://github.com/Betttttti/finalproject/blob/HEAD/DESCRIPTION)
 
 Hou B (2026). *finalproject: project code and narrative*. R package
-version 0.0.3, <https://github.com/Betttttti/finalproject>.
+version 0.0.3, https://betttttti.github.io/finalproject/,
+<https://github.com/Betttttti/finalproject>.
 
     @Manual{,
       title = {finalproject: project code and narrative},
       author = {Betty Hou},
       year = {2026},
-      note = {R package version 0.0.3},
+      note = {R package version 0.0.3, https://betttttti.github.io/finalproject/},
       url = {https://github.com/Betttttti/finalproject},
     }

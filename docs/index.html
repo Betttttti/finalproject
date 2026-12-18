@@ -35,9 +35,11 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
+<li><a class="dropdown-item" href="articles/firearm-analysis.html">firearm-analysis</a></li>
+    <li><a class="dropdown-item" href="articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
     <li><a class="dropdown-item" href="articles/proposal.html">BST260 Final Project Proposal</a></li>
     <li><a class="dropdown-item" href="articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
+    <li><a class="dropdown-item" href="articles/waterborne-analysis.html">waterborne-analysis</a></li>
   </ul>
 </li>
       </ul>
@@ -45,7 +47,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
-<li class="nav-item"><a class="nav-link" href="https://github.com/Betttttti/finalproject/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/Betttttti/finalproject/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -56,16 +58,35 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
-<p>Instructions and template for projects for 2026 HSPH BST260</p>
-<p>Your project will be a working GitHub pages site that presents your interpretation of features of public health datasets.</p>
-<p>Please see <a href="https://vjcitn.github.io/bst260project-template/articles/instructions.html" class="external-link">instructions</a> to set up the infrastructure for your project and to learn about available datasets</p>
-<p>Please see <a href="https://vjcitn.github.io/bst260project-template/articles/stubs.html" class="external-link">project suggestion text</a> for some suggestions of how you might proceed with project work on selected datasets. More content will be added to this page in the near future.</p>
+<p>Betty Hou | BST260 Final Project, Fall 2026</p>
+<p>This folder and its pkgdown website present two analyses using RAND and CDC data. Both analyses use descriptive statistics, visualizations, and linear regression to explore associations.</p>
+<div class="section level2">
+<h2 id="analyses">Analyses<a class="anchor" aria-label="anchor" href="#analyses"></a>
+</h2>
+<ul>
+<li>
+<strong>Firearm legislation and mortality.</strong> I examine whether state firearm mortality rates differ in the year following a restrictive background-check law change, using RAND’s <code>gunleg</code> and CDC’s <code>cdcfiremort</code> datasets from 2014–2024.</li>
+<li>
+<strong>Recreational water and outbreak size.</strong> I compare reported illnesses per outbreak between treated and untreated recreational water, using the CDC’s <code>waterborne</code> dataset and adjusting for season, decade, and Census region.</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="project-files">Project files<a class="anchor" aria-label="anchor" href="#project-files"></a>
+</h2>
+<ul>
+<li><a href="https://betttttti.github.io/finalproject/articles/proposal.html">Project proposal</a></li>
+<li><a href="https://betttttti.github.io/finalproject/articles/firearm-analysis.html">Firearm analysis</a></li>
+<li><a href="https://betttttti.github.io/finalproject/articles/waterborne-analysis.html">Waterborne analysis</a></li>
+</ul>
+<p>The <code>data</code> folder contains the datasets, and the <code>vignettes</code> folder contains the Quarto source files.</p>
+<p>Visit the <a href="https://betttttti.github.io/finalproject/">project website</a> for the analyses, results, and limitations.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
-<li><a href="https://github.com/Betttttti/finalproject/">Browse source code</a></li>
-<li><a href="https://github.com/Betttttti/finalproject/issues">Report a bug</a></li>
+<li><a href="https://github.com/Betttttti/finalproject/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/Betttttti/finalproject/issues" class="external-link">Report a bug</a></li>
 </ul>
 </div>
 
